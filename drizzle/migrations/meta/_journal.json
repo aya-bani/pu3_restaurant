@@ -1,0 +1,111 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796308333795,
+      "tag": "0000_ramadan_tingkat_v1",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796308391184,
+      "tag": "0001_staff_profiles_and_first_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796482449983,
+      "tag": "0002_stage1_accounts_addresses_permissions_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796482951454,
+      "tag": "0003_stage1_tighten_new_table_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796486791993,
+      "tag": "0004_ensure_my_customer_google_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796493807322,
+      "tag": "0005_customers_staff_read_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796495569433,
+      "tag": "0006_stage2a_reservations_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796499800477,
+      "tag": "0007_reservation_refinements_hold_proof_cancel",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796521959248,
+      "tag": "0008_stage3a_food_orders_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796522697781,
+      "tag": "0009_food_order_same_day_cutoff_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796531087822,
+      "tag": "0010_menu_item_minimum_quantity",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796541888596,
+      "tag": "0011_reservation_staff_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796547082865,
+      "tag": "0012_reservation_guest_recovery_and_staff_hold_refresh",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796555232301,
+      "tag": "0013_catering_v1_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796584057268,
+      "tag": "0014_mini_buffet_v1",
+      "breakpoints": true
+    }
+  ]
+}

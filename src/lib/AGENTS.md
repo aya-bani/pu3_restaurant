@@ -1,0 +1,5 @@
+# src/lib rules
+
+- Deposit proof files live in the private `reservation-deposit-proofs` bucket, which has a read policy only: uploads go through `src/lib/reservation-proof.functions.ts`, which signs the one path `request_reservation_deposit_upload` returns; `submit_reservation_deposit` (typed reference only) is closed to customers. Why: guests are not signed in, and nobody may write to the bucket directly.
+- Staff reservation emails: the `reservations_notify_staff` trigger (exception-safe, keyed on the `pu3.reservation_action` setting) records due events in `reservation_notifications`; `notifyStaffOfReservationEvents` runs after the customer server functions in `reservations.functions.ts`, claims rows with `claim_reservation_notifications` (service role only) and sends through the one seam `reservation-notification-email.server.ts`. It must never throw or delay the customer's action. Why: the reservation action is authoritative; email is best effort and logged.
+- `reservation_notifications` has `set_updated_at` but no `audit_row_change` trigger, and its `details` never hold the proof path. Why: it is itself a log; proof files stay behind Admin sign-in.

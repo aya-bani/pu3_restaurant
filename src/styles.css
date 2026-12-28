@@ -1,0 +1,197 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-brass: var(--brass);
+  --color-brass-foreground: var(--brass-foreground);
+  --color-night: var(--night);
+  --color-night-raised: var(--night-raised);
+  --color-night-foreground: var(--night-foreground);
+  --color-night-muted: var(--night-muted);
+  --color-night-border: var(--night-border);
+  --shadow-soft: var(--shadow-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.975 0.012 90);
+  --foreground: oklch(0.22 0.03 165);
+  --card: oklch(0.995 0.005 90);
+  --card-foreground: oklch(0.22 0.03 165);
+  --popover: oklch(0.995 0.005 90);
+  --popover-foreground: oklch(0.22 0.03 165);
+  --primary: oklch(0.34 0.065 162);
+  --primary-foreground: oklch(0.975 0.012 90);
+  --secondary: oklch(0.93 0.025 95);
+  --secondary-foreground: oklch(0.26 0.045 162);
+  --muted: oklch(0.945 0.015 92);
+  --muted-foreground: oklch(0.45 0.03 160);
+  --accent: oklch(0.93 0.025 95);
+  --accent-foreground: oklch(0.26 0.045 162);
+  --brass: oklch(0.76 0.115 82);
+  --brass-foreground: oklch(0.25 0.045 80);
+  /* Night: the deep green-black behind PU3's photography, the footer and the staff sidebar. */
+  --night: oklch(0.205 0.028 166);
+  --night-raised: oklch(0.26 0.034 165);
+  --night-foreground: oklch(0.965 0.014 90);
+  --night-muted: oklch(0.8 0.022 100);
+  --night-border: oklch(0.36 0.036 163);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.88 0.02 95);
+  --input: oklch(0.84 0.022 95);
+  --ring: oklch(0.34 0.065 162);
+  --shadow-soft: 0 12px 32px -16px color-mix(in oklab, var(--primary) 35%, transparent);
+  --chart-1: oklch(0.45 0.085 162);
+  --chart-2: oklch(0.76 0.115 82);
+  --chart-3: oklch(0.58 0.14 38);
+  --chart-4: oklch(0.62 0.08 200);
+  --chart-5: oklch(0.7 0.09 130);
+  --sidebar: var(--night);
+  --sidebar-foreground: var(--night-foreground);
+  --sidebar-primary: var(--brass);
+  --sidebar-primary-foreground: var(--brass-foreground);
+  --sidebar-accent: var(--night-raised);
+  --sidebar-accent-foreground: var(--night-foreground);
+  --sidebar-border: var(--night-border);
+  --sidebar-ring: var(--brass);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--brass) 45%, transparent);
+  }
+}
+
+/*
+ * Kawung, a Javanese batik motif: four seeds meeting at a point. It echoes the batik cloth in
+ * PU3's own food photography. Decoration only, on night surfaces.
+ */
+@utility bg-batik {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'56'%20height%3D'56'%20viewBox%3D'0%200%2056%2056'%20fill%3D'none'%20stroke%3D'%23d9ae5f'%20stroke-opacity%3D'0.17'%3E%3Cg%20id%3D'a'%3E%3Cellipse%20cx%3D'14'%20cy%3D'14'%20rx%3D'15'%20ry%3D'7.5'%20transform%3D'rotate(45%2014%2014)'%2F%3E%3Cellipse%20cx%3D'42'%20cy%3D'14'%20rx%3D'15'%20ry%3D'7.5'%20transform%3D'rotate(-45%2042%2014)'%2F%3E%3Cellipse%20cx%3D'14'%20cy%3D'42'%20rx%3D'15'%20ry%3D'7.5'%20transform%3D'rotate(-45%2014%2042)'%2F%3E%3Cellipse%20cx%3D'42'%20cy%3D'42'%20rx%3D'15'%20ry%3D'7.5'%20transform%3D'rotate(45%2042%2042)'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23d9ae5f'%20fill-opacity%3D'0.17'%20stroke%3D'none'%3E%3Ccircle%20cx%3D'14'%20cy%3D'14'%20r%3D'1.3'%2F%3E%3Ccircle%20cx%3D'42'%20cy%3D'14'%20r%3D'1.3'%2F%3E%3Ccircle%20cx%3D'14'%20cy%3D'42'%20r%3D'1.3'%2F%3E%3Ccircle%20cx%3D'42'%20cy%3D'42'%20r%3D'1.3'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-size: 56px 56px;
+}

@@ -1,0 +1,32 @@
+# Roadmap
+
+- [x] Customer side: landing page, order form, summary, confirmation, change request
+- [x] Staff side: Google sign-in, staff profiles, admin dashboard (checked as an admin)
+- [x] Stage 1 foundation (database only): customer accounts, saved addresses, marketing preferences, staff permissions, audit log — applied and rule check passed
+- [x] Stage 2A reservation foundation (database only): bookings, date overrides, rules, staff actions, audit — applied and rule check passed
+- [ ] Test order RT27-0001 ("Test Customer") is from the build check — waiting on the owner before removing
+- [ ] Existing Tingkat tables still carry the broad default access for signed-out visitors (blocked only by row rules) — waiting on the owner before tightening
+- [x] Reservation refinements (backend only): 60-minute review hold, one unconfirmed request per contact per date, private deposit proof files, customer cancellation with money outcome label — applied and rule checks passed
+- [ ] Reservations: nothing yet slows down repeated booking, lookup, upload-link or cancellation attempts from one visitor — waiting on the owner's decision before reservation screens
+- [ ] Reservations: staff have no way yet to override a cancellation's money outcome, and old proof files are never removed — waiting on the owner
+- [x] Stage 3A Delivery + Takeaway foundation (database only): menu catalogue, orders, fees, GST, restricted locations, specific-time review, staff actions, payment states, audit — applied and rule check passed
+- [ ] Delivery/Takeaway: real menu, public holiday dates and restricted locations are not loaded yet (tables are empty) — waiting on the owner
+- [ ] Delivery/Takeaway: GST rate (set to 9%), kitchen pickup hours, whether a paid order confirms itself, and how staff record a non-Stripe payment — waiting on the owner's decisions
+- [x] Delivery/Takeaway same-day cutoff correction: lunch group (11–12, 12–1, 1–2; pickup up to 2:00 PM) before 9:00 AM, evening group before 2:00 PM — applied and rule checks passed
+- [x] Delivery/Takeaway: owner confirmed that windows are grouped by the 2:00 PM line and that a same-day specific-time request follows the same cutoffs as pickups
+- [x] Menu items: minimum order quantity (backend only) — applied and rule checks passed
+- [ ] Minimum quantity: the ordering pages and the Menu manager do not show or edit it yet, and a refused order shows only a general message — waiting on the owner to ask for the screens
+- [x] Reservation staff notifications (backend only): events recorded and logged for deposit proof, re-submitted proof, 26–50 pax review, 51+ inquiry and cancellation after a deposit — applied and rule checks passed
+- [x] Reservation staff notifications: owner selected the operations inbox; saved as the server-side RESERVATION_NOTIFY_EMAIL setting
+- [ ] Reservation staff notifications: emails cannot be sent until a sender domain is set up — waiting on the owner; then wire the email template into `reservation-notification-email.server.ts`
+- [ ] The older reservation refinements check (`db/tests/reservation_refinements.sql`) expects an empty proof bucket and was not re-run now that real proof files exist — needs its setup adapted
+- [x] Reservations: signed-in customers also see earlier guest bookings matching both their verified email and mobile; lapsed deposit holds are stored as Expired before staff lists load — applied and rule checks passed
+- [ ] Reservations: a recovered guest booking shows in My account, but cancelling it, uploading its deposit proof or opening its proof from there still needs the booking's mobile and email (works on the "find my booking" page) — waiting on the owner
+- [ ] Reservations: the booking reference is still lost if the page reloads right after booking — waiting on the owner
+- [x] Catering V1 foundation (backend only): three packages with dishes, settings, orders, pricing, review routing, staff actions, manual invoice and payment tracking, audit — applied and rule check passed
+- [x] Catering: owner confirmed the event day counts as one of the 3 working days
+- [ ] Catering: open points for the owner before screens — which access answers count as "concerning", whether a venue name is required for home events, who may edit packages and settings, and how repeated quote/lookup attempts are slowed
+- [x] Mini Buffet V1 foundation (backend only): three fixed packages with block pricing, delivery fees, one complimentary Hot Teh Tarik 3L, orders, staff actions, manual paid-total correction, audit - applied and rule check passed
+- [ ] Mini Buffet: open points for the owner before screens - restricted delivery locations are not checked, specific-time requests are not staff-reviewed before payment, no latest booking date, staff cannot change packages/pax on an existing order, cancellation label for paid orders follows the Delivery 24-hour rule
+- [ ] The Catering rule check (`db/tests/catering_rules.sql`) no longer expects zero Mini Buffet packages; not re-run since that edit
+
